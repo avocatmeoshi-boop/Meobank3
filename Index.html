@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="MeoBank — maquette de démonstration d'une application bancaire.">
+  <title>MeoBank — Tableau de bord</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102a43;
+      --blue: #1769e0;
+      --pale: #f3f7fc;
+      --muted: #62758a;
+      --border: #e5ebf2;
+      --green: #14804a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--pale);
+      color: var(--navy);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .layout {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+    }
+
+    aside {
+      background: white;
+      border-right: 1px solid var(--border);
+      padding: 28px 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 38px 8px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+
+    nav { display: grid; gap: 8px; }
+
+    nav a {
+      padding: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    nav a.active, nav a:hover {
+      color: var(--blue);
+      background: #edf4ff;
+    }
+
+    main {
+      width: min(1120px, 100%);
+      margin: auto;
+      padding: 34px clamp(18px, 4vw, 48px);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); }
+    .subtitle { margin: 6px 0 0; color: var(--muted); }
+
+    .demo-tag {
+      padding: 8px 12px;
+      color: #825b00;
+      background: #fff4d6;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(230px, .8fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgb(16 42 67 / 4%);
+    }
+
+    .balance-card {
+      color: white;
+      background: linear-gradient(135deg, #102a43, #1769e0);
+      border: 0;
+    }
+
+    .eyebrow { margin: 0 0 10px; opacity: .8; font-size: 14px; }
+    .balance-line { display: flex; align-items: center; gap: 12px; }
+    .balance { margin: 0; font-size: clamp(34px, 6vw, 48px); letter-spacing: -1px; }
+    .balance-card .eyebrow { color: white; }
+
+    .icon-button {
+      border: 1px solid rgb(255 255 255 / 35%);
+      border-radius: 9px;
+      padding: 7px 10px;
+      color: white;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .action {
+      padding: 12px 8px;
+      border: 1px solid rgb(255 255 255 / 30%);
+      border-radius: 11px;
+      color: white;
+      background: rgb(255 255 255 / 10%);
+      cursor: pointer;
+    }
+
+    .action:hover, .icon-button:hover { background: rgb(255 255 255 / 20%); }
+
+    .side-card h2, .transactions h2 { margin: 0 0 18px; font-size: 18px; }
+    .account-row { display: flex; justify-content: space-between; gap: 12px; }
+    .account-row p { margin: 4px 0; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .transactions { grid-column: 1 / -1; }
+    .transaction {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .merchant { display: flex; align-items: center; gap: 12px; }
+    .merchant-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      background: #edf4ff;
+      border-radius: 12px;
+    }
+
+    .merchant p { margin: 2px 0; }
+    .amount { font-weight: 700; white-space: nowrap; }
+    .positive { color: var(--green); }
+
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    #notice {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      max-width: calc(100vw - 36px);
+      padding: 13px 17px;
+      color: white;
+      background: var(--navy);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+    }
+
+    #notice[hidden] { display: none; }
+
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { padding: 16px; border-right: 0; border-bottom: 1px solid var(--border); }
+      .brand { margin: 0 0 14px 4px; }
+      nav { display: flex; overflow-x: auto; }
+      nav a { white-space: nowrap; }
+      main { padding-top: 24px; }
+      .grid { grid-template-columns: 1fr; }
+      .transactions { grid-column: auto; }
+    }
+
+    @media (max-width: 420px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .card { padding: 19px; }
+      .action { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand"><span class="logo" aria-hidden="true">M</span> MeoBank</div>
+      <nav aria-label="Navigation principale">
+        <a class="active" href="#accueil">Accueil</a>
+        <a href="#transactions">Opérations</a>
+        <a href="#comptes">Mes comptes</a>
+      </nav>
+    </aside>
+
+    <main id="accueil">
+      <header class="topbar">
+        <div>
+          <h1>Bonjour, Alex 👋</h1>
+          <p class="subtitle">Voici un aperçu de votre espace de démonstration.</p>
+        </div>
+        <span class="demo-tag">MODE DÉMO</span>
+      </header>
+
+      <section class="grid" aria-label="Aperçu du compte">
+        <article class="card balance-card">
+          <p class="eyebrow">Solde disponible · compte fictif</p>
+          <div class="balance-line">
+            <h2 class="balance" id="balance">2 480,50 €</h2>
+            <button class="icon-button" id="toggleBalance" type="button"
+                    aria-label="Masquer le solde" aria-pressed="false">Masquer</button>
+          </div>
+          <div class="actions">
+            <button class="action" type="button" data-notice="Fonction disponible dans une vraie application sécurisée.">＋ Ajouter</button>
+            <button class="action" type="button" data-notice="Aucun virement réel n'est effectué en mode démo.">↗ Virement</button>
+            <button class="action" type="button" data-notice="Aucune carte bancaire réelle n'est associée à cette maquette.">▣ Cartes</button>
+          </div>
+        </article>
+
+        <article class="card side-card" id="comptes">
+          <h2>Mon compte</h2>
+          <div class="account-row">
+            <div>
+              <p><strong>Compte courant</strong></p>
+              <p class="muted">•••• •••• •••• 2048</p>
+            </div>
+            <span aria-hidden="true">🏦</span>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
+          <p class="muted">Aperçu fictif — ne représente pas un compte bancaire réel.</p>
+        </article>
+
+        <article class="card transactions" id="transactions">
+          <h2>Dernières opérations</h2>
+
+          <div class="transaction">
+            <div class="merchant">
+              <span class="merchant-icon" aria-hidden="true">🛒</span>
+              <div><p><strong>Marché du Centre</strong></p><p class="muted">Aujourd’hui · Carte</p></div>
+            </div>
+            <span class="amount">− 32,40 €</span>
+          </div>
+
+          <div class="transaction">
+            <div class="merchant">
+              <span class="merchant-icon" aria-hidden="true">☕</span>
+              <div><p><strong>Café des Amis</strong></p><p class="muted">Hier · Carte</p></div>
+            </div>
+            <span class="amount">− 4,80 €</span>
+          </div>
+
+          <div class="transaction">
+            <div class="merchant">
+              <span class="merchant-icon" aria-hidden="true">↙</span>
+              <div><p><strong>Virement reçu</strong></p><p class="muted">28 novembre · Démo</p></div>
+            </div>
+            <span class="amount positive">+ 250,00 €</span>
+          </div>
+        </article>
+      </section>
+
+      <footer>MeoBank — maquette de démonstration. Aucune opération financière réelle.</footer>
+    </main>
+  </div>
+
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const balance = document.getElementById("balance");
+    const toggle = document.getElementById("toggleBalance");
+    const notice = document.getElementById("notice");
+    let isHidden = false;
+    let noticeTimer;
+
+    toggle.addEventListener("click", () => {
+      isHidden = !isHidden;
+      balance.textContent = isHidden ? "••••••••" : "2 480,50 €";
+      toggle.textContent = isHidden ? "Afficher" : "Masquer";
+      toggle.setAttribute("aria-label", isHidden ? "Afficher le solde" : "Masquer le solde");
+      toggle.setAttribute("aria-pressed", String(isHidden));
+    });
+
+    document.querySelectorAll("[data-notice]").forEach((button) => {
+      button.addEventListener("click", () => {
+        notice.textContent = button.dataset.notice;
+        notice.hidden = false;
+        clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => { notice.hidden = true; }, 3500);
+      });
+    });
+  </script>
+</body>
+</html>
